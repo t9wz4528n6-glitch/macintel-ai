@@ -1,1 +1,283 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MacIntel AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #09090f;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+header {
+  padding: 22px 6%;
+  border-bottom: 1px solid #252535;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo { font-size: 23px; font-weight: 800; }
+.accent { color: #a78bfa; }
+.status { color: #a1a1aa; font-size: 12px; }
+main {
+  max-width: 1000px;
+  margin: auto;
+  padding: 30px 20px;
+}
+.hero {
+  text-align: center;
+  padding: 45px 0;
+}
+.orb {
+  width: 70px;
+  height: 70px;
+  margin: auto;
+  border-radius: 22px;
+  background: linear-gradient(135deg,#a78bfa,#4f46e5);
+  display: grid;
+  place-items: center;
+  font-size: 36px;
+  box-shadow: 0 0 50px #7c3aed55;
+}
+h1 {
+  font-size: clamp(36px,6vw,58px);
+  letter-spacing: -2px;
+  margin-bottom: 12px;
+}
+p { color: #a1a1aa; line-height: 1.7; }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 14px;
+}
+button { cursor: pointer; font: inherit; }
+.card {
+  background: #14141e;
+  border: 1px solid #292938;
+  border-radius: 16px;
+  color: white;
+  text-align: left;
+  padding: 22px;
+  transition: .2s;
+}
+.card:hover {
+  border-color: #a78bfa;
+  transform: translateY(-4px);
+}
+.card h3 { margin: 12px 0 5px; }
+.card p { font-size: 13px; margin: 0; }
+.symbol { font-size: 25px; }
+form {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  margin-top: 24px;
+  background: #14141e;
+  border: 1px solid #343446;
+  border-radius: 16px;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  background: transparent;
+  border: none;
+  color: white;
+  font-size: 16px;
+  outline: none;
+}
+.send {
+  background: #7c3aed;
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+}
+.message {
+  padding: 20px;
+  border-radius: 15px;
+  margin: 15px 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.7;
+}
+.user { background: #282039; }
+.assistant {
+  background: #14141e;
+  border: 1px solid #292938;
+}
+.assistant strong { color: #a78bfa; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+td, th {
+  text-align: left;
+  padding: 16px 10px;
+  border-bottom: 1px solid #292938;
+}
+th { color: #a1a1aa; }
+a { color: #a78bfa; text-decoration: none; }
+.comparison {
+  margin-top: 60px;
+  overflow-x: auto;
+}
+footer {
+  text-align: center;
+  color: #71717a;
+  padding: 35px;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">✦ MacIntel <span class="accent">AI</span></div>
+  <div class="status">● Apple Silicon Guide</div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="orb">✦</div>
+  <h1>Windows. <span class="accent">Reimagined.</span></h1>
+  <p>Your intelligent guide to Windows apps and PC gaming on Mac.</p>
+</section>
+
+<div class="cards">
+  <button class="card" onclick="ask('How do I run Windows 11?')">
+    <div class="symbol">▣</div>
+    <h3>Run Windows</h3>
+    <p>Find the best Windows virtual machine.</p>
+  </button>
+
+  <button class="card" onclick="ask('How can I play PC games?')">
+    <div class="symbol">🎮</div>
+    <h3>PC Gaming</h3>
+    <p>Explore gaming on Apple Silicon.</p>
+  </button>
+
+  <button class="card" onclick="ask('What are my free options?')">
+    <div class="symbol">＄</div>
+    <h3>Free Options</h3>
+    <p>Get started without a subscription.</p>
+  </button>
+
+  <button class="card" onclick="ask('What about anti-cheat?')">
+    <div class="symbol">⚡</div>
+    <h3>Multiplayer</h3>
+    <p>Understand anti-cheat compatibility.</p>
+  </button>
+</div>
+
+<div id="messages" aria-live="polite"></div>
+
+<form id="chat">
+  <input id="question" placeholder="Ask MacIntel anything..." aria-label="Your question" required>
+  <button class="send" type="submit">Send ↑</button>
+</form>
+
+<section class="comparison">
+<h2>Compare your options</h2>
+<p>Find the right software for your Mac.</p>
+<table>
+<thead>
+<tr><th>Software</th><th>Guide price</th><th>Best for</th></tr>
+</thead>
+<tbody>
+<tr><td><a href="https://www.parallels.com/products/desktop/">Parallels</a></td><td>$99.99/yr</td><td>Windows desktop</td></tr>
+<tr><td>VMware Fusion</td><td>Free</td><td>Free virtual machine</td></tr>
+<tr><td><a href="https://mac.getutm.app/">UTM</a></td><td>Free</td><td>Legacy software</td></tr>
+<tr><td><a href="https://www.codeweavers.com/crossover">CrossOver</a></td><td>$74</td><td>Single-player gaming</td></tr>
+<tr><td>Wine alternatives</td><td>Free</td><td>Local gaming</td></tr>
+<tr><td><a href="https://developer.apple.com/games/game-porting-toolkit/">Apple GPTK</a></td><td>Free</td><td>Developers</td></tr>
+<tr><td><a href="https://www.nvidia.com/en-us/geforce-now/">GeForce NOW</a></td><td>Free / Paid</td><td>Cloud gaming</td></tr>
+<tr><td><a href="https://www.xbox.com/play">Xbox Cloud</a></td><td>Paid</td><td>Supported Xbox games</td></tr>
+<tr><td>Windows 365</td><td>$25.60+/mo</td><td>Work applications</td></tr>
+</tbody>
+</table>
+<p>Prices are from the supplied guide and may change. Windows licenses may cost extra.</p>
+</section>
+</main>
+
+<footer>
+MacIntel AI © 2026 · Independent Mac compatibility guide<br>
+Rule-based assistant prototype
+</footer>
+
+<script>
+function respond(q) {
+  q = q.toLowerCase();
+
+  if (/boot.?camp/.test(q))
+    return "Boot Camp does not support Apple Silicon Macs. Use a virtual machine, compatibility layer or cloud service instead.";
+
+  if (/anti.cheat|multiplayer|fortnite|valorant|\bea\b/.test(q))
+    return "Cloud gaming is generally the best option for supported multiplayer games. Try GeForce NOW or Xbox Cloud Gaming. Kernel-level anti-cheat often prevents games from running through Wine or virtual machines.";
+
+  if (/free|budget|vmware/.test(q))
+    return "VMware Fusion Pro is a free option for running Windows 11 ARM. UTM is also free. For gaming, try GeForce NOW's free tier or maintained Wine alternatives. Windows licensing is separate.";
+
+  if (/crossover|single.player|steam/.test(q))
+    return "CrossOver is recommended for compatible single-player Windows games. It translates Windows applications directly into macOS without installing Windows. The guide lists a $74 price and a 14-day trial.";
+
+  if (/whisky|wine/.test(q))
+    return "The original Whisky project was discontinued. Consider maintained Wine forks, Porting Kit, Highball or Vermut. Game compatibility varies.";
+
+  if (/utm|legacy/.test(q))
+    return "UTM is a free virtual machine and emulator. It is useful for older Windows software, but not recommended for demanding 3D gaming.";
+
+  if (/gptk|developer/.test(q))
+    return "Apple Game Porting Toolkit is a free developer toolkit for evaluating Windows games on Apple Silicon. Setup is more technical than CrossOver.";
+
+  if (/365|office|work/.test(q))
+    return "Parallels and VMware Fusion can run Windows work applications. Windows 365 offers a remotely streamed Windows desktop but is not designed for gaming.";
+
+  if (/game|gaming|play/.test(q))
+    return "For local single-player games, try CrossOver. For supported multiplayer games, try GeForce NOW or Xbox Cloud Gaming. Check individual game compatibility before purchasing.";
+
+  if (/windows|mac|parallels|install/.test(q))
+    return "Parallels is the easiest full Windows desktop option in the guide. Download its trial, open the installer, select Install Windows 11 and follow the setup wizard. VMware Fusion is a free alternative.";
+
+  return "I currently specialize in Windows on Apple Silicon. Ask me about Parallels, VMware, CrossOver, gaming, free alternatives or anti-cheat.";
+}
+
+function addMessage(role, content) {
+  const message = document.createElement("div");
+  message.className = "message " + role;
+
+  const label = document.createElement("strong");
+  label.textContent = role === "user" ? "You" : "✦ MacIntel AI";
+
+  const body = document.createElement("div");
+  body.textContent = content;
+
+  message.append(label, body);
+  document.getElementById("messages").appendChild(message);
+}
+
+function ask(q) {
+  if (!q.trim()) return;
+  addMessage("user", q);
+  addMessage("assistant", respond(q));
+  document.getElementById("question").value = "";
+  document.getElementById("chat").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+document.getElementById("chat").addEventListener("submit", function(e) {
+  e.preventDefault();
+  ask(document.getElementById("question").value);
+});
+</script>
+
+</body>
+</html>
+
